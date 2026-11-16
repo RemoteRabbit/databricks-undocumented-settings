@@ -1,16 +1,16 @@
 # Databricks settings v2 (/api/2.1/settings/{name})
 
-_Auto-generated on 2026-11-09T06:13:56Z._
+_Auto-generated on 2026-11-16T06:14:38Z._
 _Catalog from `GET /api/2.1/settings-metadata`; status column from per-name probe against a Databricks host._
-_319 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
+_325 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
 
 Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure · - not probed
 
 ## Index by preview phase
 
-- **BETA**: 155 settings
-- **GA**: 136 settings
-- **PUBLIC_PREVIEW**: 28 settings
+- **BETA**: 161 settings
+- **GA**: 135 settings
+- **PUBLIC_PREVIEW**: 29 settings
 
 ## Summary
 
@@ -29,6 +29,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`ai_extract`](#ai_extract) | GA | ✅ 200 | AI Extract |
 | [`ai_extract_precision_mode`](#ai_extract_precision_mode) | GA | ✅ 200 | AI Extract Precision Mode |
 | [`ai_function_task`](#ai_function_task) | BETA | ✅ 200 | Lakeflow AI Function Task |
+| [`ai_functions_batch_api`](#ai_functions_batch_api) | BETA | ✅ 200 | AI Functions Asynchronous API |
 | [`ai_functions_rest_api`](#ai_functions_rest_api) | GA | ✅ 200 | AI Functions REST API |
 | [`ai_gateway_ga_ws`](#ai_gateway_ga_ws) | GA | ✅ 200 | Unity AI Gateway |
 | [`ai_parse_document`](#ai_parse_document) | GA | ✅ 200 | AI ParseDocument |
@@ -47,6 +48,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`akamai_waf_connector`](#akamai_waf_connector) | BETA | ✅ 200 | Lakeflow Connect for Akamai WAF |
 | [`alerts_v2`](#alerts_v2) | GA | ✅ 200 | SQL Alerts V2 |
 | [`alertv2_job_task`](#alertv2_job_task) | GA | ✅ 200 | Alert Job Task |
+| [`allowSpreadsheetWriteback`](#allowspreadsheetwriteback) | GA | ✅ 200 | Allow spreadsheet writeback |
 | [`allowedAppsUserApiScopes`](#allowedappsuserapiscopes) | GA | ✅ 200 | Restrict OAuth scopes for apps to selected values |
 | [`amplitude_connector`](#amplitude_connector) | BETA | ✅ 200 | Lakeflow Connect for Amplitude |
 | [`anaplan_connector`](#anaplan_connector) | BETA | ✅ 200 | Lakeflow Connect for Anaplan |
@@ -69,7 +71,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`collaboration_platform_connectivity`](#collaboration_platform_connectivity) | GA | ✅ 200 | Allowed collaboration platforms |
 | [`collaboration_platform_message_visibility`](#collaboration_platform_message_visibility) | GA | ✅ 200 | Allow public messages in collaboration platforms |
 | [`compute_agent`](#compute_agent) | BETA | ✅ 200 | Compute Agent |
-| [`confluence_connector`](#confluence_connector) | GA | ✅ 200 | Lakeflow Connect for Confluence |
 | [`conn_cdc_col_select`](#conn_cdc_col_select) | PUBLIC_PREVIEW | ✅ 200 | Lakeflow Connect Column Selection for Database Sources |
 | [`cribl_connector`](#cribl_connector) | BETA | ✅ 200 | Lakeflow Connect for Cribl |
 | [`cstrike_connector`](#cstrike_connector) | BETA | ✅ 200 | Lakeflow Connect for CrowdStrike |
@@ -91,8 +92,8 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`decfloat_type`](#decfloat_type) | BETA | ✅ 200 | DECFLOAT data type |
 | [`default_wh_setting`](#default_wh_setting) | GA | ✅ 200 | Default warehouse setting |
 | [`deployment_history`](#deployment_history) | BETA | ✅ 200 | Deployment history |
-| [`destination_type_databricks_app_slack`](#destination_type_databricks_app_slack) | BETA | ✅ 200 | Destination Type Databricks App Slack |
-| [`destination_type_databricks_app_teams`](#destination_type_databricks_app_teams) | BETA | ✅ 200 | Destination Type Databricks App Teams |
+| [`destination_type_databricks_app_slack`](#destination_type_databricks_app_slack) | PUBLIC_PREVIEW | ✅ 200 | Destination Type Databricks App Slack |
+| [`destination_type_databricks_app_teams`](#destination_type_databricks_app_teams) | PUBLIC_PREVIEW | ✅ 200 | Destination Type Databricks App Teams |
 | [`destination_type_generic_webhook_oauth`](#destination_type_generic_webhook_oauth) | BETA | ✅ 200 | Destination Type Generic Webhook Oauth |
 | [`df_cache_serverless_gc`](#df_cache_serverless_gc) | PUBLIC_PREVIEW | ✅ 200 | DataFrame caching on serverless compute |
 | [`direct_cdc_connector`](#direct_cdc_connector) | BETA | ✅ 200 | LakeFlow Connect for Direct Cdc Managed Ingestion Pipeline |
@@ -115,6 +116,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`enable_artifact_registry`](#enable_artifact_registry) | PUBLIC_PREVIEW | ✅ 200 | Databricks Artifact Registry |
 | [`enable_dcs_vnext`](#enable_dcs_vnext) | BETA | ✅ 200 | DCS-vNext |
 | [`enable_dlmv_aibi`](#enable_dlmv_aibi) | GA | ✅ 200 | Enable Dashboard Local Metric Views in AI/BI Dashboards |
+| [`enable_genie_artifacts`](#enable_genie_artifacts) | BETA | ✅ 200 | Artifacts |
 | [`enable_genie_web_search`](#enable_genie_web_search) | BETA | ✅ 200 | Web search in Genie Code and Genie One |
 | [`enable_github_webhook_app_deployments`](#enable_github_webhook_app_deployments) | GA | ✅ 200 | Databricks Apps - Webhook-Triggered Deployments (GitHub, Azure DevOps) |
 | [`enable_hscaling_apps`](#enable_hscaling_apps) | GA | ✅ 200 | Apps Horizontal Scaling |
@@ -135,6 +137,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`filebrowser_tree`](#filebrowser_tree) | PUBLIC_PREVIEW | ✅ 200 | Tree view of the side panel file browser |
 | [`filesapi_on_rig`](#filesapi_on_rig) | BETA | ✅ 200 | Files API V3 with Large File Upload Support |
 | [`fine_grained_dml`](#fine_grained_dml) | BETA | ✅ 200 | Fine-Grained DML Privileges |
+| [`flows_in_uc`](#flows_in_uc) | BETA | ✅ 200 | SDP Flows in Unity Catalog |
 | [`fmapi_qwen3_instruct`](#fmapi_qwen3_instruct) | PUBLIC_PREVIEW | ✅ 200 | Enable Extended Models |
 | [`for_each_task_values`](#for_each_task_values) | BETA | ✅ 200 | For each task - Task values support |
 | [`fstore_decl_fw`](#fstore_decl_fw) | GA | ✅ 200 | Feature Views (Batch) |
@@ -157,7 +160,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`genie_one_file_upload`](#genie_one_file_upload) | GA | ✅ 200 | Genie One File Upload |
 | [`genie_one_mcp`](#genie_one_mcp) | GA | ✅ 200 | Genie One Mcp |
 | [`genie_one_user_memory`](#genie_one_user_memory) | GA | ✅ 200 | Genie One Memory |
-| [`genie_ontology_snippets`](#genie_ontology_snippets) | PUBLIC_PREVIEW | ✅ 200 | Genie Ontology snippets |
+| [`genie_ontology_snippets`](#genie_ontology_snippets) | GA | ✅ 200 | Genie Ontology snippets |
 | [`genie_spaces_agentic_api`](#genie_spaces_agentic_api) | GA | ✅ 200 | Agent Mode APIs for Genie Agents |
 | [`genie_tracing`](#genie_tracing) | BETA | ✅ 200 | Genie One Tracing |
 | [`genie_uc_skills`](#genie_uc_skills) | BETA | ✅ 200 | Unity Gateway skills in Genie |
@@ -176,6 +179,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`icebergv3`](#icebergv3) | GA | ✅ 200 | Iceberg V3 |
 | [`integrated_cdc_mysql_connector`](#integrated_cdc_mysql_connector) | GA | ✅ 200 | LakeFlow Connect for Integrated Cdc MySQL Connector |
 | [`integrated_cdc_oracle_connector`](#integrated_cdc_oracle_connector) | BETA | ✅ 200 | LakeFlow Connect for Integrated Cdc Oracle Connector |
+| [`integrated_cdc_postgres_connector`](#integrated_cdc_postgres_connector) | BETA | ✅ 200 | LakeFlow Connect for Integrated Cdc Postgres Connector |
 | [`integrated_cdc_sql_server_connector`](#integrated_cdc_sql_server_connector) | GA | ✅ 200 | LakeFlow Connect for Integrated Cdc Sql Server Connector |
 | [`ip_functions`](#ip_functions) | GA | ✅ 200 | Ip Functions |
 | [`jdbc_connector`](#jdbc_connector) | GA | ✅ 200 | Custom JDBC on UC Compute |
@@ -197,6 +201,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`lakeflow_qbc`](#lakeflow_qbc) | GA | ✅ 200 | Lakeflow Connect Query Based Connectors |
 | [`lakeflow_runs_list`](#lakeflow_runs_list) | GA | ✅ 200 | Unified Runs List |
 | [`lakehouse_replay`](#lakehouse_replay) | PUBLIC_PREVIEW | ✅ 200 | Lakehouse Replay |
+| [`lakewatch`](#lakewatch) | BETA | ✅ 200 | Lakewatch |
 | [`lf_continuous_unif`](#lf_continuous_unif) | GA | ✅ 200 | Continuous Declarative Pipelines: Standard mode and improved notifications |
 | [`lf_pipelines_auth`](#lf_pipelines_auth) | GA | ✅ 200 | Lakeflow Pipelines Editor |
 | [`linkedin_ads_connector`](#linkedin_ads_connector) | BETA | ✅ 200 | Lakeflow Connect for Linkedin Ads  |
@@ -206,6 +211,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`marketo_connector`](#marketo_connector) | BETA | ✅ 200 | Lakeflow Connect for Marketo |
 | [`marketplace_app_install`](#marketplace_app_install) | PUBLIC_PREVIEW | ✅ 200 | Marketplace - Install Databricks Apps |
 | [`match_recognize`](#match_recognize) | PUBLIC_PREVIEW | ✅ 200 | Match Recognize |
+| [`math_in_parameters`](#math_in_parameters) | BETA | ✅ 200 | Math in Parameters – Expression support in job parameters |
 | [`mcp_tools_in_genie_agents`](#mcp_tools_in_genie_agents) | BETA | ✅ 200 | MCP tools in Genie Agents |
 | [`meta_ads_connector`](#meta_ads_connector) | BETA | ✅ 200 | Lakeflow Connect for Meta Ads |
 | [`metadata_automations`](#metadata_automations) | BETA | ✅ 200 | Tag Automations |
@@ -256,7 +262,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`query_perf_insights`](#query_perf_insights) | GA | ✅ 200 | Query performance insights |
 | [`quickbooks_connector`](#quickbooks_connector) | BETA | ✅ 200 | Lakeflow Connect for QuickBooks |
 | [`rabbitmq_connector`](#rabbitmq_connector) | BETA | ✅ 200 | Lakeflow Connector for RabbitMQ |
-| [`read_metadata_privilege`](#read_metadata_privilege) | GA | ✅ 200 | Advanced metadata viewing privilege ('READ METADATA') |
 | [`reddit_ads_connector`](#reddit_ads_connector) | BETA | ✅ 200 | Lakeflow Connect for Reddit Ads |
 | [`remote_ds_writes`](#remote_ds_writes) | GA | ✅ 200 | Remote data sources write support on serverless compute |
 | [`remote_query_tvf`](#remote_query_tvf) | GA | ✅ 200 | Enables remote query table-valued function (remote_query). |
@@ -265,6 +270,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`scoped_pat`](#scoped_pat) | GA | ✅ 200 | Scoped personal access tokens |
 | [`sendgrid_connector`](#sendgrid_connector) | BETA | ✅ 200 | Lakeflow Connect for SendGrid |
 | [`serverless_compute`](#serverless_compute) | GA | ✅ 200 | Serverless Compute Access Control |
+| [`serverless_compute_rate_limit`](#serverless_compute_rate_limit) | BETA | ✅ 200 | Serverless Compute Rate Limit |
 | [`serverless_jar_jobs`](#serverless_jar_jobs) | GA | ✅ 200 | Serverless JARs |
 | [`serverless_job_env_vars`](#serverless_job_env_vars) | BETA | ✅ 200 | Environment variables in Lakeflow Jobs |
 | [`serverless_log_delivery`](#serverless_log_delivery) | BETA | ✅ 200 | Serverless log delivery to Unity Catalog volumes |
@@ -272,7 +278,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`session_restore_for_serverless_jobs`](#session_restore_for_serverless_jobs) | PUBLIC_PREVIEW | ✅ 200 | Session restore for serverless jobs |
 | [`sf_mktg_connector`](#sf_mktg_connector) | BETA | ✅ 200 | Lakeflow Connect for Salesforce Marketing Cloud |
 | [`sftp_connector`](#sftp_connector) | GA | ✅ 200 | SFTP Connector |
-| [`sharepoint_connector`](#sharepoint_connector) | GA | ✅ 200 | Lakeflow Connect for Sharepoint |
 | [`sharepoint_list_connector`](#sharepoint_list_connector) | BETA | ✅ 200 | SharePoint Lists Connector |
 | [`shield_csp_enablement_ws_db`](#shield_csp_enablement_ws_db) | GA | ✅ 200 | Compliance security profile |
 | [`shield_esm_enablement_ws_db`](#shield_esm_enablement_ws_db) | GA | ✅ 200 | Enhanced security monitoring |
@@ -321,6 +326,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`workday_data_connect_connector`](#workday_data_connect_connector) | BETA | ✅ 200 | Workday Data Connect Connector |
 | [`workiva_connector`](#workiva_connector) | BETA | ✅ 200 | Lakeflow Connect for Workiva |
 | [`workspace_dashboard_theme`](#workspace_dashboard_theme) | GA | ✅ 200 | AI/BI dashboard workspace theme |
+| [`workspace_device_code_authorization`](#workspace_device_code_authorization) | BETA | ✅ 200 | Workspace Device Code Authorization |
 | [`workspace_label`](#workspace_label) | GA | ✅ 200 | Workspace Label |
 | [`wsfs_git_cli`](#wsfs_git_cli) | PUBLIC_PREVIEW | ✅ 200 | Git CLI support for Git folders |
 | [`wt_ws_enable`](#wt_ws_enable) | GA | ✅ 200 | Web terminal |
@@ -489,6 +495,18 @@ The AI Extract Precision mode is a new setting on the AI Extract function that p
 - **Status:** ✅ 200
 
 Lakeflow AI Function Task allows users to run scheduled AI Functions through Jobs UI and API
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `ai_functions_batch_api`
+
+- **Display name:** AI Functions Asynchronous API
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+The AI Functions Asynchronous API lets customers create, poll, list, and cancel asynchronous batch jobs that run AI Functions.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -705,6 +723,18 @@ The next generation of Databricks SQL Alerts - with a revamped user interface, a
 - **Status:** ✅ 200
 
 User can select Alert as a primary job task type.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `allowSpreadsheetWriteback`
+
+- **Display name:** Allow spreadsheet writeback
+- **Phase:** GA
+- **Status:** ✅ 200
+
+Enable or disable whether users can write data back to Databricks using the Excel and Google Sheets connectors.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -974,18 +1004,6 @@ Compute Agent is an AI agent that migrates Databricks Jobs and notebooks from cl
 {"boolean_val": {"value": true}}
 ```
 
-### `confluence_connector`
-
-- **Display name:** Lakeflow Connect for Confluence
-- **Phase:** GA
-- **Status:** ✅ 200
-
-Ingest from Confluence with a simple and efficient connector
-
-```json
-{"boolean_val": {"value": true}}
-```
-
 ### `conn_cdc_col_select`
 
 - **Display name:** Lakeflow Connect Column Selection for Database Sources
@@ -1241,7 +1259,7 @@ See who deployed which Declarative Automation Bundle (DAB), and when. Enabling t
 ### `destination_type_databricks_app_slack`
 
 - **Display name:** Destination Type Databricks App Slack
-- **Phase:** BETA
+- **Phase:** PUBLIC_PREVIEW
 - **Status:** ✅ 200
 
 Send notifications to a Slack channel using the Databricks app—no webhook URL or bot token required. Just connect Slack and choose a channel.
@@ -1253,7 +1271,7 @@ Send notifications to a Slack channel using the Databricks app—no webhook URL 
 ### `destination_type_databricks_app_teams`
 
 - **Display name:** Destination Type Databricks App Teams
-- **Phase:** BETA
+- **Phase:** PUBLIC_PREVIEW
 - **Status:** ✅ 200
 
 Send notifications to a Teams channel using the Databricks app—no webhook URL or bot token required. Just connect Tenant and choose a channel.
@@ -1526,6 +1544,18 @@ Create Metric Views that are local to an Ai/BI dashboard. These Dashboard Local 
 {"boolean_val": {"value": true}}
 ```
 
+### `enable_genie_artifacts`
+
+- **Display name:** Artifacts
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enables Artifacts, allowing users to create slides, dashboards, and custom artifacts within Genie One.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `enable_genie_web_search`
 
 - **Display name:** Web search in Genie Code and Genie One
@@ -1762,6 +1792,18 @@ Enables uploading files larger than 5 GB to Unity Catalog Volumes using Files AP
 - **Status:** ✅ 200
 
 Enables the ability to grant individual, fine-grained DML privileges—specifically INSERT, UPDATE, and DELETE—on tables within Unity Catalog. These privileges serve as a least-privileged alternative to the broader MODIFY privilege, particularly when users should not be authorized to perform DDL operations, such as schema modifications.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `flows_in_uc`
+
+- **Display name:** SDP Flows in Unity Catalog
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+View and explore SDP flows as Unity Catalog objects in Catalog Explorer.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -2034,7 +2076,7 @@ When enabled, Genie remembers context across conversations and can save, view, a
 ### `genie_ontology_snippets`
 
 - **Display name:** Genie Ontology snippets
-- **Phase:** PUBLIC_PREVIEW
+- **Phase:** GA
 - **Status:** ✅ 200
 
 The Genie Ontology automatically generates and maintains a map of your data and business, extracting and refreshing ontology snippets from tables, queries, dashboards, and other sources. When you ask a question, Genie finds the most relevant permission-gated snippets to improve accuracy, latency, and explainability.
@@ -2254,6 +2296,18 @@ Ingest from MySQL databases using Integrated Cdc Managed Ingestion Pipeline.
 - **Status:** ✅ 200
 
 Ingest from Oracle databases using Integrated Cdc Managed Ingestion Pipeline.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `integrated_cdc_postgres_connector`
+
+- **Display name:** LakeFlow Connect for Integrated Cdc Postgres Connector
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Ingest from Postgres databases using Integrated Cdc Managed Ingestion Pipeline.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -2511,6 +2565,18 @@ Databricks automatically replays read‑only serverless workloads in a safe shad
 {"boolean_val": {"value": true}}
 ```
 
+### `lakewatch`
+
+- **Display name:** Lakewatch
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enable Lakewatch security and event management in the app switcher for this workspace.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `lf_continuous_unif`
 
 - **Display name:** Continuous Declarative Pipelines: Standard mode and improved notifications
@@ -2614,6 +2680,18 @@ Allow workspace admins to install databricks apps from Databricks Marketplace.
 - **Status:** ✅ 200
 
 MATCH_RECOGNIZE lets you find patterns across ordered rows directly in SQL—defining a sequence of conditions and matching them the way a regular expression matches characters in a string. Instead of writing complex self-joins, window functions, or procedural code, you partition and order your data, define named row patterns, and return per-match or per-row results in a single, readable query.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `math_in_parameters`
+
+- **Display name:** Math in Parameters – Expression support in job parameters
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Allow users to do basic arithmetic and date manipulation, combined with dynamic value references, without having to push such logic to their tasks. 
 
 ```json
 {"boolean_val": {"value": true}}
@@ -3219,18 +3297,6 @@ Ingest from RabbitMQ with a simple and efficient streaming connector.
 {"boolean_val": {"value": true}}
 ```
 
-### `read_metadata_privilege`
-
-- **Display name:** Advanced metadata viewing privilege ('READ METADATA')
-- **Phase:** GA
-- **Status:** ✅ 200
-
-Enables the ability to grant the READ METADATA privilege on Unity Catalog objects. Users with this privilege can access all associated metadata for an object. This includes sensitive information such as permissions and ABAC policies, which are otherwise restricted to the object owner or users holding the MANAGE privilege.
-
-```json
-{"boolean_val": {"value": true}}
-```
-
 ### `reddit_ads_connector`
 
 - **Display name:** Lakeflow Connect for Reddit Ads
@@ -3327,6 +3393,18 @@ Manage access to serverless compute for Notebooks, Jobs, and Pipelines. Account 
 {"boolean_val": {"value": true}}
 ```
 
+### `serverless_compute_rate_limit`
+
+- **Display name:** Serverless Compute Rate Limit
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enable size configuration for Serverless Automated Compute
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `serverless_jar_jobs`
 
 - **Display name:** Serverless JARs
@@ -3406,18 +3484,6 @@ Ingest from Salesforce Marketing Cloud with a simple and efficient connector.
 - **Status:** ✅ 200
 
 Ingest files from SFTP server using Auto Loader. Requires DBR 17.3+.
-
-```json
-{"boolean_val": {"value": true}}
-```
-
-### `sharepoint_connector`
-
-- **Display name:** Lakeflow Connect for Sharepoint
-- **Phase:** GA
-- **Status:** ✅ 200
-
-Ingest Sharepoint data with a simple and efficient connector. Available via API.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -4000,6 +4066,18 @@ A workspace theme that standardizes colors, fonts, and alignment for AI/BI dashb
 
 ```json
 {"canvas_background_color": {"light": "sample_string","dark": "sample_string"},"widget_background_color": {"light": "sample_string","dark": "sample_string"},"widget_border_color": {"light": "sample_string","dark": "sample_string"},"font_color": {"light": "sample_string","dark": "sample_string"},"selection_color": {"light": "sample_string","dark": "sample_string"},"visualization_color_01": "sample_string","visualization_color_02": "sample_string","visualization_color_03": "sample_string","visualization_color_04": "sample_string","visualization_color_05": "sample_string","visualization_color_06": "sample_string","visualization_color_07": "sample_string","visualization_color_08": "sample_string","visualization_color_09": "sample_string","visualization_color_10": "sample_string","visualization_color_11": "sample_string","visualization_color_12": "sample_string","visualization_color_13": "sample_string","visualization_color_14": "sample_string","visualization_color_15": "sample_string","visualization_color_16": "sample_string","visualization_color_17": "sample_string","visualization_color_18": "sample_string","visualization_color_19": "sample_string","visualization_color_20": "sample_string","widget_header_alignment": "ALIGNMENT_UNSPECIFIED","font_family": "sample_string","text_box_vertical_align": "VERTICAL_ALIGN_UNSPECIFIED","widget_padding": 0,"widget_margin": 0,"widget_corner_radius": 0,"widget_shadow": 0,"sentiment_colors": {"negative": {"light": "sample_string","dark": "sample_string"},"positive": {"light": "sample_string","dark": "sample_string"},"neutral": {"light": "sample_string","dark": "sample_string"}},"continuous_gradient": {"light_mode": {"from_categorical_index": 0,"color": "sample_string","color_scheme": "sample_string","custom_sequential": {"start": {"light": "sample_string","dark": "sample_string"},"end": {"light": "sample_string","dark": "sample_string"}},"custom_diverging": {"start": {"light": "sample_string","dark": "sample_string"},"mid": {"light": "sample_string","dark": "sample_string"},"end": {"light": "sample_string","dark": "sample_string"}}},"dark_mode": {"from_categorical_index": 0,"color": "sample_string","color_scheme": "sample_string","custom_sequential": {"start": {"light": "sample_string","dark": "sample_string"},"end": {"light": "sample_string","dark": "sample_string"}},"custom_diverging": {"start": {"light": "sample_string","dark": "sample_string"},"mid": {"light": "sample_string","dark": "sample_string"},"end": {"light": "sample_string","dark": "sample_string"}}}},"font_settings": {"base": {"font_family": "sample_string","text_case": "TEXT_CASE_UNSPECIFIED","font_color": {"light": "sample_string","dark": "sample_string"},"font_size": 0,"font_weight": 0,"font_style": "FONT_STYLE_UNSPECIFIED","text_decoration": "TEXT_DECORATION_UNSPECIFIED"},"widget_title": {"font_family": "sample_string","text_case": "TEXT_CASE_UNSPECIFIED","font_color": {"light": "sample_string","dark": "sample_string"},"font_size": 0,"font_weight": 0,"font_style": "FONT_STYLE_UNSPECIFIED","text_decoration": "TEXT_DECORATION_UNSPECIFIED"},"widget_description": {"font_family": "sample_string","text_case": "TEXT_CASE_UNSPECIFIED","font_color": {"light": "sample_string","dark": "sample_string"},"font_size": 0,"font_weight": 0,"font_style": "FONT_STYLE_UNSPECIFIED","text_decoration": "TEXT_DECORATION_UNSPECIFIED"},"field_title": {"font_family": "sample_string","text_case": "TEXT_CASE_UNSPECIFIED","font_color": {"light": "sample_string","dark": "sample_string"},"font_size": 0,"font_weight": 0,"font_style": "FONT_STYLE_UNSPECIFIED","text_decoration": "TEXT_DECORATION_UNSPECIFIED"},"field_value": {"font_family": "sample_string","text_case": "TEXT_CASE_UNSPECIFIED","font_color": {"light": "sample_string","dark": "sample_string"},"font_size": 0,"font_weight": 0,"font_style": "FONT_STYLE_UNSPECIFIED","text_decoration": "TEXT_DECORATION_UNSPECIFIED"}},"mark_corner_radius": 0,"grid_line_color": {"light": "sample_string","dark": "sample_string"},"axis_line_color": {"light": "sample_string","dark": "sample_string"}}
+```
+
+### `workspace_device_code_authorization`
+
+- **Display name:** Workspace Device Code Authorization
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enables device code authorization at the workspace level, letting users authenticate via the OAuth device code flow (e.g. CLI) scoped to a specific workspace.
+
+```json
+{"boolean_val": {"value": true}}
 ```
 
 ### `workspace_label`
