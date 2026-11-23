@@ -1,16 +1,16 @@
 # Databricks settings v2 (/api/2.1/settings/{name})
 
-_Auto-generated on 2026-11-16T06:14:38Z._
+_Auto-generated on 2026-11-23T06:12:48Z._
 _Catalog from `GET /api/2.1/settings-metadata`; status column from per-name probe against a Databricks host._
-_325 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
+_328 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
 
 Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure · - not probed
 
 ## Index by preview phase
 
-- **BETA**: 161 settings
-- **GA**: 135 settings
-- **PUBLIC_PREVIEW**: 29 settings
+- **BETA**: 162 settings
+- **GA**: 139 settings
+- **PUBLIC_PREVIEW**: 27 settings
 
 ## Summary
 
@@ -28,6 +28,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`ai_enrich`](#ai_enrich) | BETA | ✅ 200 | Ai Enrich |
 | [`ai_extract`](#ai_extract) | GA | ✅ 200 | AI Extract |
 | [`ai_extract_precision_mode`](#ai_extract_precision_mode) | GA | ✅ 200 | AI Extract Precision Mode |
+| [`ai_forecast_v2_ga`](#ai_forecast_v2_ga) | GA | ✅ 200 | AI Forecast V2 |
 | [`ai_function_task`](#ai_function_task) | BETA | ✅ 200 | Lakeflow AI Function Task |
 | [`ai_functions_batch_api`](#ai_functions_batch_api) | BETA | ✅ 200 | AI Functions Asynchronous API |
 | [`ai_functions_rest_api`](#ai_functions_rest_api) | GA | ✅ 200 | AI Functions REST API |
@@ -106,6 +107,8 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`dynamics_connector`](#dynamics_connector) | GA | ✅ 200 | Lakeflow Connect for Dynamics 365 |
 | [`embedded_genie`](#embedded_genie) | GA | ✅ 200 | Embed Genie as an iframe |
 | [`enableAutoNodeTypeFlexibility`](#enableautonodetypeflexibility) | GA | ✅ 200 | Enable auto flexible node types |
+| [`enableDatabricksAutologgingAdminConf`](#enabledatabricksautologgingadminconf) | GA | ✅ 200 | Databricks Autologging |
+| [`enableDcs`](#enabledcs) | GA | ✅ 200 | Databricks Container Services |
 | [`enableExportNotebook`](#enableexportnotebook) | GA | ✅ 200 | Notebook exporting |
 | [`enableFileStoreEndpoint`](#enablefilestoreendpoint) | GA | ✅ 200 | FileStore endpoint |
 | [`enableGitProxy`](#enablegitproxy) | GA | ✅ 200 | Git proxy |
@@ -165,6 +168,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`genie_tracing`](#genie_tracing) | BETA | ✅ 200 | Genie One Tracing |
 | [`genie_uc_skills`](#genie_uc_skills) | BETA | ✅ 200 | Unity Gateway skills in Genie |
 | [`genie_unstructured_files_in_deepresearch_mode`](#genie_unstructured_files_in_deepresearch_mode) | GA | ✅ 200 | Upload Local PDFs to Genie Agents |
+| [`genie_zero_ops`](#genie_zero_ops) | BETA | ✅ 200 | Genie ZeroOps |
 | [`gitProxyClusterId`](#gitproxyclusterid) | GA | ✅ 200 | Git proxy cluster ID |
 | [`github_connector`](#github_connector) | BETA | ✅ 200 | Lakeflow Connect for Github |
 | [`gitlab_connector`](#gitlab_connector) | BETA | ✅ 200 | Lakeflow Connect for GitLab |
@@ -190,13 +194,14 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`jobs_disabled_tasks`](#jobs_disabled_tasks) | GA | ✅ 200 | Disabled tasks in Lakeflow Jobs |
 | [`jobs_serverless_managed_base_environments`](#jobs_serverless_managed_base_environments) | BETA | ✅ 200 | Serverless workspace base environment support in Jobs |
 | [`kafka_connector`](#kafka_connector) | BETA | ✅ 200 | Lakeflow Connect for Kafka |
-| [`lakebase_accel_sync`](#lakebase_accel_sync) | BETA | ✅ 200 | LTAP Direct Writes |
+| [`lakebase_accel_sync`](#lakebase_accel_sync) | GA | ✅ 200 | LTAP Direct Writes |
 | [`lakebase_cdf`](#lakebase_cdf) | PUBLIC_PREVIEW | ✅ 200 | Lakebase CDF |
 | [`lakebase_insights`](#lakebase_insights) | BETA | ✅ 200 | Lakebase Insights |
 | [`lakebase_otel_integration`](#lakebase_otel_integration) | BETA | ✅ 200 | Lakebase OpenTelemetry Integration |
 | [`lakebase_search`](#lakebase_search) | GA | ✅ 200 | Lakebase Search |
 | [`lakebase_system_table_o11y`](#lakebase_system_table_o11y) | BETA | ✅ 200 | Lakebase Observability in System Tables |
 | [`lakebridge`](#lakebridge) | GA | ✅ 200 | Agentic Converter in Genie Code |
+| [`lakeflow_assets_in_workspace`](#lakeflow_assets_in_workspace) | BETA | ✅ 200 | Jobs & Pipelines in folders |
 | [`lakeflow_new_jobs_ui`](#lakeflow_new_jobs_ui) | GA | ✅ 200 | Lakeflow Jobs UI |
 | [`lakeflow_qbc`](#lakeflow_qbc) | GA | ✅ 200 | Lakeflow Connect Query Based Connectors |
 | [`lakeflow_runs_list`](#lakeflow_runs_list) | GA | ✅ 200 | Unified Runs List |
@@ -212,18 +217,18 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`marketplace_app_install`](#marketplace_app_install) | PUBLIC_PREVIEW | ✅ 200 | Marketplace - Install Databricks Apps |
 | [`match_recognize`](#match_recognize) | PUBLIC_PREVIEW | ✅ 200 | Match Recognize |
 | [`math_in_parameters`](#math_in_parameters) | BETA | ✅ 200 | Math in Parameters – Expression support in job parameters |
-| [`mcp_tools_in_genie_agents`](#mcp_tools_in_genie_agents) | BETA | ✅ 200 | MCP tools in Genie Agents |
+| [`mcp_tools_in_genie_agents`](#mcp_tools_in_genie_agents) | GA | ✅ 200 | MCP tools in Genie Agents |
 | [`meta_ads_connector`](#meta_ads_connector) | BETA | ✅ 200 | Lakeflow Connect for Meta Ads |
 | [`metadata_automations`](#metadata_automations) | BETA | ✅ 200 | Tag Automations |
 | [`microsoft_entra_id`](#microsoft_entra_id) | BETA | ✅ 200 | Lakeflow Connect for Microsoft Entra ID |
 | [`mlflowModelRegistryEmailNotificationsEnabled`](#mlflowmodelregistryemailnotificationsenabled) | GA | ✅ 200 | MLflow model registry email notifications |
 | [`mlflow_experiment_issues_tab`](#mlflow_experiment_issues_tab) | BETA | ✅ 200 | MLflow Issue Detection |
 | [`mlflow_logged_models`](#mlflow_logged_models) | PUBLIC_PREVIEW | ✅ 200 | Models in Unity Catalog: Deployment Jobs |
+| [`mlflow_managed_compute`](#mlflow_managed_compute) | BETA | ✅ 200 | Managed Warehouse for MLflow |
 | [`mlflow_review_queues`](#mlflow_review_queues) | BETA | ✅ 200 | MLflow Review Queues |
 | [`model_triggers`](#model_triggers) | BETA | ✅ 200 | Model update job triggers |
 | [`monday_com_connector`](#monday_com_connector) | BETA | ✅ 200 | Lakeflow Connect for Monday.com |
 | [`ms_graph_logs_connector`](#ms_graph_logs_connector) | BETA | ✅ 200 | Lakeflow Connect for Microsoft Graph Logs |
-| [`mst`](#mst) | PUBLIC_PREVIEW | ✅ 200 | Transactions |
 | [`multiple_git_creds`](#multiple_git_creds) | GA | ✅ 200 | Multiple Git Credentials |
 | [`multiple_triggers`](#multiple_triggers) | BETA | ✅ 200 | Multiple Triggers |
 | [`netskope_logs_connector`](#netskope_logs_connector) | BETA | ✅ 200 | Lakeflow Connect for Netskope Logs |
@@ -277,7 +282,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`serverless_workload_observability`](#serverless_workload_observability) | GA | ✅ 200 | Improved Lakeflow Performance Observability |
 | [`session_restore_for_serverless_jobs`](#session_restore_for_serverless_jobs) | PUBLIC_PREVIEW | ✅ 200 | Session restore for serverless jobs |
 | [`sf_mktg_connector`](#sf_mktg_connector) | BETA | ✅ 200 | Lakeflow Connect for Salesforce Marketing Cloud |
-| [`sftp_connector`](#sftp_connector) | GA | ✅ 200 | SFTP Connector |
 | [`sharepoint_list_connector`](#sharepoint_list_connector) | BETA | ✅ 200 | SharePoint Lists Connector |
 | [`shield_csp_enablement_ws_db`](#shield_csp_enablement_ws_db) | GA | ✅ 200 | Compliance security profile |
 | [`shield_esm_enablement_ws_db`](#shield_esm_enablement_ws_db) | GA | ✅ 200 | Enhanced security monitoring |
@@ -299,7 +303,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`time_travel_abac`](#time_travel_abac) | BETA | ✅ 200 | Time Travel on UC Managed Delta/Iceberg Tables with Attribute Based Access Controls |
 | [`time_type`](#time_type) | BETA | ✅ 200 | Time data type |
 | [`timestamp_nano`](#timestamp_nano) | BETA | ✅ 200 | Timestamp Nano |
-| [`tut_delta_sharing_ws`](#tut_delta_sharing_ws) | GA | ✅ 200 | Table Update Triggers on OpenSharing (Recipient) |
 | [`u2m_for_sp`](#u2m_for_sp) | GA | ✅ 200 | U2M For Service Principal |
 | [`uc_external_secrets`](#uc_external_secrets) | BETA | ✅ 200 | External secrets for Unity Catalog |
 | [`uc_scala_udfs`](#uc_scala_udfs) | GA | ✅ 200 | Scala and Java UDFs in Unity Catalog |
@@ -318,7 +321,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`vimeo_connector`](#vimeo_connector) | BETA | ✅ 200 | Lakeflow Connect for Vimeo |
 | [`vs_autoeval`](#vs_autoeval) | BETA | ✅ 200 | AI Search: Quality Evaluation |
 | [`vs_full_text`](#vs_full_text) | BETA | ✅ 200 | AI Search: Full-Text Search |
-| [`warehouse_stmt_tmout`](#warehouse_stmt_tmout) | PUBLIC_PREVIEW | ✅ 200 | Warehouse Statement Timeout |
+| [`warehouse_stmt_tmout`](#warehouse_stmt_tmout) | GA | ✅ 200 | Warehouse Statement Timeout |
 | [`wday_act_connector`](#wday_act_connector) | BETA | ✅ 200 | Lakeflow Connect for Workday Activity Logging |
 | [`wday_hcm_connector`](#wday_hcm_connector) | BETA | ✅ 200 | Lakeflow Connect for Workday HCM |
 | [`wh_activity_details`](#wh_activity_details) | GA | ✅ 200 | Warehouse Activity Details |
@@ -483,6 +486,18 @@ The ai_extract() function enables you to extract structured entities from unstru
 - **Status:** ✅ 200
 
 The AI Extract Precision mode is a new setting on the AI Extract function that provides customers with frontier document processing capabilities targeted for advanced use cases such as long documents, large schemas, and complex field logic.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `ai_forecast_v2_ga`
+
+- **Display name:** AI Forecast V2
+- **Phase:** GA
+- **Status:** ✅ 200
+
+Enables the v2 execution path of the AI_FORECAST SQL table-valued function on Databricks SQL.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -1424,6 +1439,30 @@ When enabled, clusters in this workspace may automatically launch on alternative
 {"boolean_val": {"value": true}}
 ```
 
+### `enableDatabricksAutologgingAdminConf`
+
+- **Display name:** Databricks Autologging
+- **Phase:** GA
+- **Status:** ✅ 200
+
+Enable or disable Databricks Autologging for this workspace. When enabled, ML model training runs executed interactively on clusters with supported versions of the Databricks Runtime for Machine Learning will automatically be logged to MLflow.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `enableDcs`
+
+- **Display name:** Databricks Container Services
+- **Phase:** GA
+- **Status:** ✅ 200
+
+Enables Databricks Container Services (DCS) for the workspace, which allows users to launch clusters that run user-provided Docker images.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `enableExportNotebook`
 
 - **Display name:** Notebook exporting
@@ -2133,6 +2172,18 @@ Enables users to upload local PDFs as conversation-level context in Agent mode
 {"boolean_val": {"value": true}}
 ```
 
+### `genie_zero_ops`
+
+- **Display name:** Genie ZeroOps
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Genie ZeroOps: AI background agent that monitors your production workloads, investigates issues, and suggests fixes.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `gitProxyClusterId`
 
 - **Display name:** Git proxy cluster ID
@@ -2436,7 +2487,7 @@ Ingest from Apache Kafka with a simple and efficient streaming connector.
 ### `lakebase_accel_sync`
 
 - **Display name:** LTAP Direct Writes
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Bulk writes data directly to Lakebase storage to power faster synced table loads and refreshes.
@@ -2512,6 +2563,18 @@ Captures Lakebase telemetry into Databricks system tables — starting with adva
 - **Status:** ✅ 200
 
 Enable the Agentic Converter in Genie Code to migrate workloads from third party data warehouses to Databricks. The converter uses Genie Code, Databricks' AI coding agent, to translate proprietary code to open ANSI SQL. Currently, it supports T-SQL, Snowflake, Redshift, Oracle, BigQuery, and Teradata. Genie Code must be enabled in your workspace to enroll in the Agentic Converter Beta.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `lakeflow_assets_in_workspace`
+
+- **Display name:** Jobs & Pipelines in folders
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Allows the creation and management of jobs and pipelines in the workspace folders.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -2700,7 +2763,7 @@ Allow users to do basic arithmetic and date manipulation, combined with dynamic 
 ### `mcp_tools_in_genie_agents`
 
 - **Display name:** MCP tools in Genie Agents
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
  Allow Genie Agents to use Databricks-managed MCP connectors to third-party services (Google Drive, Gmail, Google Calendar, Microsoft 365/SharePoint, Atlassian, GitHub, Slack, Glean) during conversations.
@@ -2781,6 +2844,18 @@ Deployment jobs allow you to manage the model lifecycle by automating tasks like
 {"boolean_val": {"value": true}}
 ```
 
+### `mlflow_managed_compute`
+
+- **Display name:** Managed Warehouse for MLflow
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enables the use of a Databricks-managed real-time warehouse in MLflow along with a serverless compute fallback.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `mlflow_review_queues`
 
 - **Display name:** MLflow Review Queues
@@ -2824,18 +2899,6 @@ Ingest from Monday.com with a simple and efficient connector
 - **Status:** ✅ 200
 
 Ingest from Microsoft Graph Logs with a simple and efficient connector
-
-```json
-{"boolean_val": {"value": true}}
-```
-
-### `mst`
-
-- **Display name:** Transactions
-- **Phase:** PUBLIC_PREVIEW
-- **Status:** ✅ 200
-
-Run multiple SQL statements across multiple Delta and Iceberg tables as a single, atomic transaction with full ACID guarantees. All changes succeed or roll back together, ensuring data consistency across your operations.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -3477,18 +3540,6 @@ Ingest from Salesforce Marketing Cloud with a simple and efficient connector.
 {"boolean_val": {"value": true}}
 ```
 
-### `sftp_connector`
-
-- **Display name:** SFTP Connector
-- **Phase:** GA
-- **Status:** ✅ 200
-
-Ingest files from SFTP server using Auto Loader. Requires DBR 17.3+.
-
-```json
-{"boolean_val": {"value": true}}
-```
-
 ### `sharepoint_list_connector`
 
 - **Display name:** SharePoint Lists Connector
@@ -3741,18 +3792,6 @@ Enables the use for the new timestamp(9) datatype across spark, delta and photon
 {"boolean_val": {"value": true}}
 ```
 
-### `tut_delta_sharing_ws`
-
-- **Display name:** Table Update Triggers on OpenSharing (Recipient)
-- **Phase:** GA
-- **Status:** ✅ 200
-
-Recipient workspace-level preview for Table Update Triggers on OpenSharing tables. When enabled for a workspace, users in that workspace can create Table Update Triggers (TUTs) on tables shared with them through OpenSharing. Requires the provider account to have the tut_delta_sharing preview enabled.
-
-```json
-{"boolean_val": {"value": true}}
-```
-
 ### `u2m_for_sp`
 
 - **Display name:** U2M For Service Principal
@@ -3972,7 +4011,7 @@ Users can create pure full-text indexes and run full-text search queries directl
 ### `warehouse_stmt_tmout`
 
 - **Display name:** Warehouse Statement Timeout
-- **Phase:** PUBLIC_PREVIEW
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Warehouse Statement Timeouts allow users to set a configurable value that automatically terminates queries
