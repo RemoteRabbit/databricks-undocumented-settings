@@ -1,16 +1,16 @@
 # Databricks settings v2 (/api/2.1/settings/{name})
 
-_Auto-generated on 2026-11-23T06:12:48Z._
+_Auto-generated on 2026-11-30T06:13:46Z._
 _Catalog from `GET /api/2.1/settings-metadata`; status column from per-name probe against a Databricks host._
-_328 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
+_338 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
 
 Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure · - not probed
 
 ## Index by preview phase
 
-- **BETA**: 162 settings
-- **GA**: 139 settings
-- **PUBLIC_PREVIEW**: 27 settings
+- **BETA**: 169 settings
+- **GA**: 143 settings
+- **PUBLIC_PREVIEW**: 26 settings
 
 ## Summary
 
@@ -23,7 +23,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`agents_obo`](#agents_obo) | PUBLIC_PREVIEW | ✅ 200 | Agent Framework: On-Behalf-Of-User Authorization |
 | [`aha_connector`](#aha_connector) | BETA | ✅ 200 | Lakeflow Connect for Aha! |
 | [`ai_classify`](#ai_classify) | GA | ✅ 200 | AI Classify |
-| [`ai_decide`](#ai_decide) | BETA | ✅ 200 | AI Decide |
+| [`ai_decide`](#ai_decide) | GA | ✅ 200 | AI Decide |
 | [`ai_diagnose`](#ai_diagnose) | BETA | ✅ 200 | AI Diagnose |
 | [`ai_enrich`](#ai_enrich) | BETA | ✅ 200 | Ai Enrich |
 | [`ai_extract`](#ai_extract) | GA | ✅ 200 | AI Extract |
@@ -33,6 +33,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`ai_functions_batch_api`](#ai_functions_batch_api) | BETA | ✅ 200 | AI Functions Asynchronous API |
 | [`ai_functions_rest_api`](#ai_functions_rest_api) | GA | ✅ 200 | AI Functions REST API |
 | [`ai_gateway_ga_ws`](#ai_gateway_ga_ws) | GA | ✅ 200 | Unity AI Gateway |
+| [`ai_mask_v2`](#ai_mask_v2) | BETA | ✅ 200 | Ai Mask V2 |
 | [`ai_parse_document`](#ai_parse_document) | GA | ✅ 200 | AI ParseDocument |
 | [`ai_prep_search`](#ai_prep_search) | BETA | ✅ 200 | AI Prep Search |
 | [`ai_runtime_beta_features`](#ai_runtime_beta_features) | BETA | ✅ 200 | AI Runtime Beta Features |
@@ -48,6 +49,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`air_interactive`](#air_interactive) | GA | ✅ 200 | AI Runtime |
 | [`akamai_waf_connector`](#akamai_waf_connector) | BETA | ✅ 200 | Lakeflow Connect for Akamai WAF |
 | [`alerts_v2`](#alerts_v2) | GA | ✅ 200 | SQL Alerts V2 |
+| [`alertv2_genie_analysis`](#alertv2_genie_analysis) | BETA | ✅ 200 | Alertv2 Genie Analysis |
 | [`alertv2_job_task`](#alertv2_job_task) | GA | ✅ 200 | Alert Job Task |
 | [`allowSpreadsheetWriteback`](#allowspreadsheetwriteback) | GA | ✅ 200 | Allow spreadsheet writeback |
 | [`allowedAppsUserApiScopes`](#allowedappsuserapiscopes) | GA | ✅ 200 | Restrict OAuth scopes for apps to selected values |
@@ -71,6 +73,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`cld_to_volumes`](#cld_to_volumes) | GA | ✅ 200 | Cluster Log Delivery to UC Volumes |
 | [`collaboration_platform_connectivity`](#collaboration_platform_connectivity) | GA | ✅ 200 | Allowed collaboration platforms |
 | [`collaboration_platform_message_visibility`](#collaboration_platform_message_visibility) | GA | ✅ 200 | Allow public messages in collaboration platforms |
+| [`column_updates`](#column_updates) | BETA | ✅ 200 | Efficient Column Updates |
 | [`compute_agent`](#compute_agent) | BETA | ✅ 200 | Compute Agent |
 | [`conn_cdc_col_select`](#conn_cdc_col_select) | PUBLIC_PREVIEW | ✅ 200 | Lakeflow Connect Column Selection for Database Sources |
 | [`cribl_connector`](#cribl_connector) | BETA | ✅ 200 | Lakeflow Connect for Cribl |
@@ -93,9 +96,11 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`decfloat_type`](#decfloat_type) | BETA | ✅ 200 | DECFLOAT data type |
 | [`default_wh_setting`](#default_wh_setting) | GA | ✅ 200 | Default warehouse setting |
 | [`deployment_history`](#deployment_history) | BETA | ✅ 200 | Deployment history |
+| [`destination_type_asana`](#destination_type_asana) | BETA | ✅ 200 | Destination Type Asana |
 | [`destination_type_databricks_app_slack`](#destination_type_databricks_app_slack) | PUBLIC_PREVIEW | ✅ 200 | Destination Type Databricks App Slack |
 | [`destination_type_databricks_app_teams`](#destination_type_databricks_app_teams) | PUBLIC_PREVIEW | ✅ 200 | Destination Type Databricks App Teams |
-| [`destination_type_generic_webhook_oauth`](#destination_type_generic_webhook_oauth) | BETA | ✅ 200 | Destination Type Generic Webhook Oauth |
+| [`destination_type_generic_webhook_oauth`](#destination_type_generic_webhook_oauth) | GA | ✅ 200 | Destination Type Generic Webhook Oauth |
+| [`destination_type_service_now`](#destination_type_service_now) | BETA | ✅ 200 | Destination Type ServiceNow |
 | [`df_cache_serverless_gc`](#df_cache_serverless_gc) | PUBLIC_PREVIEW | ✅ 200 | DataFrame caching on serverless compute |
 | [`direct_cdc_connector`](#direct_cdc_connector) | BETA | ✅ 200 | LakeFlow Connect for Direct Cdc Managed Ingestion Pipeline |
 | [`disable_legacy_access`](#disable_legacy_access) | GA | ✅ 200 | Disable legacy access |
@@ -116,7 +121,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`enableResultsDownloading`](#enableresultsdownloading) | GA | ✅ 200 | Notebook results download |
 | [`enableTokensConfig`](#enabletokensconfig) | GA | ✅ 200 | Personal access tokens |
 | [`enableUploadDataUis`](#enableuploaddatauis) | GA | ✅ 200 | Upload data using the UI |
-| [`enable_artifact_registry`](#enable_artifact_registry) | PUBLIC_PREVIEW | ✅ 200 | Databricks Artifact Registry |
+| [`enable_artifact_registry`](#enable_artifact_registry) | GA | ✅ 200 | Databricks Artifact Registry |
 | [`enable_dcs_vnext`](#enable_dcs_vnext) | BETA | ✅ 200 | DCS-vNext |
 | [`enable_dlmv_aibi`](#enable_dlmv_aibi) | GA | ✅ 200 | Enable Dashboard Local Metric Views in AI/BI Dashboards |
 | [`enable_genie_artifacts`](#enable_genie_artifacts) | BETA | ✅ 200 | Artifacts |
@@ -221,6 +226,9 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`meta_ads_connector`](#meta_ads_connector) | BETA | ✅ 200 | Lakeflow Connect for Meta Ads |
 | [`metadata_automations`](#metadata_automations) | BETA | ✅ 200 | Tag Automations |
 | [`microsoft_entra_id`](#microsoft_entra_id) | BETA | ✅ 200 | Lakeflow Connect for Microsoft Entra ID |
+| [`migration_for_integrated_cdc_mysql_connector`](#migration_for_integrated_cdc_mysql_connector) | BETA | ✅ 200 | Migration For Integrated Cdc Mysql Connector |
+| [`migration_for_integrated_cdc_oracle_connector`](#migration_for_integrated_cdc_oracle_connector) | BETA | ✅ 200 | Migration For Integrated Cdc Oracle Connector |
+| [`migration_for_integrated_cdc_postgres_connector`](#migration_for_integrated_cdc_postgres_connector) | BETA | ✅ 200 | Migration For Integrated Cdc Postgres Connector |
 | [`mlflowModelRegistryEmailNotificationsEnabled`](#mlflowmodelregistryemailnotificationsenabled) | GA | ✅ 200 | MLflow model registry email notifications |
 | [`mlflow_experiment_issues_tab`](#mlflow_experiment_issues_tab) | BETA | ✅ 200 | MLflow Issue Detection |
 | [`mlflow_logged_models`](#mlflow_logged_models) | PUBLIC_PREVIEW | ✅ 200 | Models in Unity Catalog: Deployment Jobs |
@@ -270,8 +278,10 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`reddit_ads_connector`](#reddit_ads_connector) | BETA | ✅ 200 | Lakeflow Connect for Reddit Ads |
 | [`remote_ds_writes`](#remote_ds_writes) | GA | ✅ 200 | Remote data sources write support on serverless compute |
 | [`remote_query_tvf`](#remote_query_tvf) | GA | ✅ 200 | Enables remote query table-valued function (remote_query). |
+| [`repo_allowlist_permission`](#repo_allowlist_permission) | GA | ✅ 200 | Git URL allowlist permission |
 | [`reposIpynbResultsExportPermissions`](#reposipynbresultsexportpermissions) | GA | ✅ 200 | Allow repos to export IPYNB output |
 | [`reranker_finetuning`](#reranker_finetuning) | BETA | ✅ 200 | Reranker Finetuning |
+| [`restrict_workspace_admins`](#restrict_workspace_admins) | GA | ✅ 200 | Restrict Workspace Admins |
 | [`scoped_pat`](#scoped_pat) | GA | ✅ 200 | Scoped personal access tokens |
 | [`sendgrid_connector`](#sendgrid_connector) | BETA | ✅ 200 | Lakeflow Connect for SendGrid |
 | [`serverless_compute`](#serverless_compute) | GA | ✅ 200 | Serverless Compute Access Control |
@@ -287,7 +297,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`shield_esm_enablement_ws_db`](#shield_esm_enablement_ws_db) | GA | ✅ 200 | Enhanced security monitoring |
 | [`shopify_connector`](#shopify_connector) | BETA | ✅ 200 | Lakeflow Connect for Shopify |
 | [`smartsheet_connector`](#smartsheet_connector) | BETA | ✅ 200 | Lakeflow Connect for Smartsheet |
-| [`sql_cond_triggers`](#sql_cond_triggers) | GA | ✅ 200 | SQL conditions for triggers |
 | [`sql_cond_triggers`](#sql_cond_triggers) | BETA | ✅ 200 | SQL conditions for triggers |
 | [`square_connector`](#square_connector) | BETA | ✅ 200 | Lakeflow Connect for Square |
 | [`standalone_mv_st_on_serverless_gc`](#standalone_mv_st_on_serverless_gc) | BETA | ✅ 200 | MV and ST in Serverless Notebooks and Jobs |
@@ -299,6 +308,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`tag_propagation_workspace`](#tag_propagation_workspace) | BETA | ✅ 200 | Tag Propagation |
 | [`third_party_agent_connectors`](#third_party_agent_connectors) | GA | ✅ 200 | Third Party Connectors for Agents |
 | [`third_party_agent_connectors_glean`](#third_party_agent_connectors_glean) | BETA | ✅ 200 | Third Party Agent Connectors Glean |
+| [`throughput_optimized_serving_backend`](#throughput_optimized_serving_backend) | BETA | ✅ 200 | Throughput Optimized Serving Backend for Databricks Model Serving |
 | [`tiktok_ads_connector`](#tiktok_ads_connector) | BETA | ✅ 200 | Lakeflow Connect for TikTok Ads |
 | [`time_travel_abac`](#time_travel_abac) | BETA | ✅ 200 | Time Travel on UC Managed Delta/Iceberg Tables with Attribute Based Access Controls |
 | [`time_type`](#time_type) | BETA | ✅ 200 | Time data type |
@@ -434,7 +444,7 @@ The ai_classify() function enables you to classify input text directly in SQL us
 ### `ai_decide`
 
 - **Display name:** AI Decide
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 ai_decide is an AI Function that makes fast decisions directly on your data. It takes unstructured text and returns structured decisions in a fraction of a second.
@@ -546,6 +556,18 @@ The AI Functions REST API allows customers to call AI Parse Document, AI Extract
 - **Status:** ✅ 200
 
 Unity AI Gateway is the control plane for AI: it routes every model and MCP request, enforces rate limits and cost controls, applies service policies, and records usage — across any model provider and any coding agent.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `ai_mask_v2`
+
+- **Display name:** Ai Mask V2
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enables ai_mask v2 to detect and mask sensitive information in text using predefined data classification labels in SQL.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -726,6 +748,18 @@ Ingest from Akamai WAF with a simple and efficient connector.
 - **Status:** ✅ 200
 
 The next generation of Databricks SQL Alerts - with a revamped user interface, a simplified data model, evaluation history, and improved API support.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `alertv2_genie_analysis`
+
+- **Display name:** Alertv2 Genie Analysis
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Start Genie Code analysis when alertV2 state transitions to triggered/error
 
 ```json
 {"boolean_val": {"value": true}}
@@ -1007,6 +1041,18 @@ When enabled, users can choose whether responses from the Databricks app in Slac
 {"boolean_val": {"value": true}}
 ```
 
+### `column_updates`
+
+- **Display name:** Efficient Column Updates
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Efficient Column Updates lets UPDATE statements on Delta tables write only the changed column values to separate files instead of rewriting unchanged columns, which makes adding and backfilling columns faster. It requires Unity Catalog managed tables with catalog commits, row tracking, deletion vectors, and column mapping in `id` mode, and is enabled per table with the `delta.enableColumnUpdates-preview` table property. Tables with the feature enabled can only be read and written on DBR 19 and above.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `compute_agent`
 
 - **Display name:** Compute Agent
@@ -1271,6 +1317,18 @@ See who deployed which Declarative Automation Bundle (DAB), and when. Enabling t
 {"boolean_val": {"value": true}}
 ```
 
+### `destination_type_asana`
+
+- **Display name:** Destination Type Asana
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Gate the CRUD operations, UI and SendPath for the Asana destination in the notifications service. 
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `destination_type_databricks_app_slack`
 
 - **Display name:** Destination Type Databricks App Slack
@@ -1298,10 +1356,22 @@ Send notifications to a Teams channel using the Databricks app—no webhook URL 
 ### `destination_type_generic_webhook_oauth`
 
 - **Display name:** Destination Type Generic Webhook Oauth
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 OAuth2 (client-credentials) authentication for generic webhook notification destinations.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `destination_type_service_now`
+
+- **Display name:** Destination Type ServiceNow
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Gate the NPS, UI and NMP for ServiceNow destination type in the notifications service.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -1550,7 +1620,7 @@ Controls whether users can upload data to the workspace using the UI. This setti
 ### `enable_artifact_registry`
 
 - **Display name:** Databricks Artifact Registry
-- **Phase:** PUBLIC_PREVIEW
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Enable Databricks Artifact Registry service
@@ -2808,6 +2878,42 @@ Ingest from Microsoft Entra ID using a simple and efficient connector
 {"boolean_val": {"value": true}}
 ```
 
+### `migration_for_integrated_cdc_mysql_connector`
+
+- **Display name:** Migration For Integrated Cdc Mysql Connector
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enable the migration of an existing pipeline running in dual pipeline mode (Ingestion Gateway + Managed Ingestion) to an Integrated CDC connector via APIs. Application to MySQL Sources only. 
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `migration_for_integrated_cdc_oracle_connector`
+
+- **Display name:** Migration For Integrated Cdc Oracle Connector
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enable the migration of an existing pipeline running in dual pipeline mode (Ingestion Gateway + Managed Ingestion) to an Integrated CDC connector via APIs. Application to Oracle Sources only. 
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `migration_for_integrated_cdc_postgres_connector`
+
+- **Display name:** Migration For Integrated Cdc Postgres Connector
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enable the migration of an existing pipeline running in dual pipeline mode (Ingestion Gateway + Managed Ingestion) to an Integrated CDC connector via APIs. Application to Postgres Sources only. 
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `mlflowModelRegistryEmailNotificationsEnabled`
 
 - **Display name:** MLflow model registry email notifications
@@ -3396,6 +3502,18 @@ Function allows users to execute query in remote engine syntax using credentials
 {"boolean_val": {"value": true}}
 ```
 
+### `repo_allowlist_permission`
+
+- **Display name:** Git URL allowlist permission
+- **Phase:** GA
+- **Status:** ✅ 200
+
+Controls which Git folder operations are restricted by the workspace Git URL allowlist.
+
+```json
+{"permission": "PERMISSION_UNSPECIFIED"}
+```
+
 ### `reposIpynbResultsExportPermissions`
 
 - **Display name:** Allow repos to export IPYNB output
@@ -3418,6 +3536,18 @@ Fine-tune reranker models for Vector Search to improve search relevance on your 
 
 ```json
 {"boolean_val": {"value": true}}
+```
+
+### `restrict_workspace_admins`
+
+- **Display name:** Restrict Workspace Admins
+- **Phase:** GA
+- **Status:** ✅ 200
+
+The Restrict Workspace Admins setting lets you control the capabilities of workspace admins. With the setting status set to ALLOW_ALL, workspace admins can create service principal personal access tokens on behalf of any service principal in their workspace. Workspace admins can also change a job owner to any user in their workspace. And they can change the job run_as setting to any user in their workspace or to a service principal on which they have the Service Principal User role. With the setting status set to RESTRICT_TOKENS_AND_JOB_RUN_AS, workspace admins can only create personal access tokens on behalf of service principals they have the Service Principal User role on. They can also only change a job owner to themselves. And they can change the job run_as setting to themselves or to a service principal on which they have the Service Principal User role.
+
+```json
+{"status": "STATUS_UNSPECIFIED","disable_gov_tag_creation": true,"disable_domain_creation": true}
 ```
 
 ### `scoped_pat`
@@ -3603,18 +3733,6 @@ Ingest from Smartsheet with a simple and efficient connector.
 ### `sql_cond_triggers`
 
 - **Display name:** SQL conditions for triggers
-- **Phase:** GA
-- **Status:** ✅ 200
-
-SQL conditions for trigger allow your users to configure an additional check before a job run in triggered in Lakeflow Jobs. This improves observability and allow your users to find important job runs faster.
-
-```json
-{"boolean_val": {"value": true}}
-```
-
-### `sql_cond_triggers`
-
-- **Display name:** SQL conditions for triggers
 - **Phase:** BETA
 - **Status:** ✅ 200
 
@@ -3739,6 +3857,18 @@ Controls whether Databricks AI features can invoke Databricks-provided MCP conne
 - **Status:** ✅ 200
 
 Enables the Glean connector for Databricks AI agents. Requires 'Third Party Connectors for Agents' to be enabled.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `throughput_optimized_serving_backend`
+
+- **Display name:** Throughput Optimized Serving Backend for Databricks Model Serving
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enables a new backend that increases throughput for custom model serving endpoints.
 
 ```json
 {"boolean_val": {"value": true}}
