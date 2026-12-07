@@ -1,16 +1,16 @@
 # Databricks settings v2 (/api/2.1/settings/{name})
 
-_Auto-generated on 2026-11-30T06:13:46Z._
+_Auto-generated on 2026-12-07T06:13:24Z._
 _Catalog from `GET /api/2.1/settings-metadata`; status column from per-name probe against a Databricks host._
-_338 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
+_345 entries. Use with the `databricks_workspace_setting_v2` Terraform resource._
 
 Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure · - not probed
 
 ## Index by preview phase
 
 - **BETA**: 169 settings
-- **GA**: 143 settings
-- **PUBLIC_PREVIEW**: 26 settings
+- **GA**: 152 settings
+- **PUBLIC_PREVIEW**: 24 settings
 
 ## Summary
 
@@ -68,7 +68,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`automatic_cluster_update`](#automatic_cluster_update) | GA | ✅ 200 | Automatic cluster update |
 | [`azure_devops_connector`](#azure_devops_connector) | BETA | ✅ 200 | Lakeflow Connect for Azure DevOps |
 | [`box_audit_logs_connector`](#box_audit_logs_connector) | BETA | ✅ 200 | Lakeflow Connect for Box Audit Logs |
-| [`can_view_cluster_permission`](#can_view_cluster_permission) | BETA | ✅ 200 | Can view compute permission |
+| [`can_view_cluster_permission`](#can_view_cluster_permission) | GA | ✅ 200 | Can view compute permission |
 | [`celigo_connector`](#celigo_connector) | BETA | ✅ 200 | Lakeflow Connect for Celigo |
 | [`cld_to_volumes`](#cld_to_volumes) | GA | ✅ 200 | Cluster Log Delivery to UC Volumes |
 | [`collaboration_platform_connectivity`](#collaboration_platform_connectivity) | GA | ✅ 200 | Allowed collaboration platforms |
@@ -76,6 +76,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`column_updates`](#column_updates) | BETA | ✅ 200 | Efficient Column Updates |
 | [`compute_agent`](#compute_agent) | BETA | ✅ 200 | Compute Agent |
 | [`conn_cdc_col_select`](#conn_cdc_col_select) | PUBLIC_PREVIEW | ✅ 200 | Lakeflow Connect Column Selection for Database Sources |
+| [`corv_preserve_metadata`](#corv_preserve_metadata) | GA | ✅ 200 | CREATE OR REPLACE VIEW preserves grants, tags and comments |
 | [`cribl_connector`](#cribl_connector) | BETA | ✅ 200 | Lakeflow Connect for Cribl |
 | [`cstrike_connector`](#cstrike_connector) | BETA | ✅ 200 | Lakeflow Connect for CrowdStrike |
 | [`custom_apps_preview`](#custom_apps_preview) | GA | ✅ 200 | Databricks Apps |
@@ -94,11 +95,12 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`dc_custom_tags`](#dc_custom_tags) | BETA | ✅ 200 | Extend Data Classification with Custom Classifiers |
 | [`dc_view_scanning`](#dc_view_scanning) | BETA | ✅ 200 | Data Classification View Scanning |
 | [`decfloat_type`](#decfloat_type) | BETA | ✅ 200 | DECFLOAT data type |
+| [`default_namespace_ws`](#default_namespace_ws) | GA | ✅ 200 | Default Namespace |
 | [`default_wh_setting`](#default_wh_setting) | GA | ✅ 200 | Default warehouse setting |
 | [`deployment_history`](#deployment_history) | BETA | ✅ 200 | Deployment history |
 | [`destination_type_asana`](#destination_type_asana) | BETA | ✅ 200 | Destination Type Asana |
-| [`destination_type_databricks_app_slack`](#destination_type_databricks_app_slack) | PUBLIC_PREVIEW | ✅ 200 | Destination Type Databricks App Slack |
-| [`destination_type_databricks_app_teams`](#destination_type_databricks_app_teams) | PUBLIC_PREVIEW | ✅ 200 | Destination Type Databricks App Teams |
+| [`destination_type_databricks_app_slack`](#destination_type_databricks_app_slack) | GA | ✅ 200 | Destination Type Databricks App Slack |
+| [`destination_type_databricks_app_teams`](#destination_type_databricks_app_teams) | GA | ✅ 200 | Destination Type Databricks App Teams |
 | [`destination_type_generic_webhook_oauth`](#destination_type_generic_webhook_oauth) | GA | ✅ 200 | Destination Type Generic Webhook Oauth |
 | [`destination_type_service_now`](#destination_type_service_now) | BETA | ✅ 200 | Destination Type ServiceNow |
 | [`df_cache_serverless_gc`](#df_cache_serverless_gc) | PUBLIC_PREVIEW | ✅ 200 | DataFrame caching on serverless compute |
@@ -137,6 +139,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`excel_connector_flip`](#excel_connector_flip) | GA | ✅ 200 | Excel Add-In |
 | [`excl_data_access`](#excl_data_access) | GA | ✅ 200 | Role-based access control (RBAC) |
 | [`exp_sp_token_notif`](#exp_sp_token_notif) | GA | ✅ 200 | Expiring service principal access token notifications |
+| [`expanded_consumer_entitlement_policy_for_workspace`](#expanded_consumer_entitlement_policy_for_workspace) | BETA | ✅ 200 | Expanded Consumer Entitlement Policy For Workspace |
 | [`external_access_to_managed_delta`](#external_access_to_managed_delta) | GA | ✅ 200 | External Access to Unity Catalog Managed Delta Table |
 | [`external_access_to_views_via_irc`](#external_access_to_views_via_irc) | BETA | ✅ 200 | External Access to Views via Iceberg REST Catalog |
 | [`external_engine_fgac`](#external_engine_fgac) | GA | ✅ 200 | Cross-engine ABAC |
@@ -155,11 +158,12 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`gdrive_connector`](#gdrive_connector) | GA | ✅ 200 | Lakeflow Connect for Google Drive |
 | [`generic_lfc`](#generic_lfc) | BETA | ✅ 200 | Lakeflow Connect Community Connectors |
 | [`genie_agent_guided_setup`](#genie_agent_guided_setup) | PUBLIC_PREVIEW | ✅ 200 | Genie Agent Guided Setup |
+| [`genie_agent_subagents`](#genie_agent_subagents) | BETA | ✅ 200 | Genie Agent Subagents |
 | [`genie_agents_fastmode`](#genie_agents_fastmode) | BETA | ✅ 200 | Genie Agents Flash Mode |
 | [`genie_bi_migration`](#genie_bi_migration) | GA | ✅ 200 | Import from External BI to AI/BI |
 | [`genie_chat_sharing`](#genie_chat_sharing) | GA | ✅ 200 | Genie Chat Sharing |
 | [`genie_code_automations`](#genie_code_automations) | GA | ✅ 200 | Genie Code Scheduled Tasks |
-| [`genie_code_execution`](#genie_code_execution) | BETA | ✅ 200 | Code execution in Genie One |
+| [`genie_code_execution`](#genie_code_execution) | GA | ✅ 200 | Code execution in Genie One |
 | [`genie_code_job_task`](#genie_code_job_task) | GA | ✅ 200 | Genie Code Job Task |
 | [`genie_code_tracing`](#genie_code_tracing) | BETA | ✅ 200 | Genie Code Tracing |
 | [`genie_deep_research`](#genie_deep_research) | GA | ✅ 200 | Genie Agent |
@@ -173,7 +177,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`genie_tracing`](#genie_tracing) | BETA | ✅ 200 | Genie One Tracing |
 | [`genie_uc_skills`](#genie_uc_skills) | BETA | ✅ 200 | Unity Gateway skills in Genie |
 | [`genie_unstructured_files_in_deepresearch_mode`](#genie_unstructured_files_in_deepresearch_mode) | GA | ✅ 200 | Upload Local PDFs to Genie Agents |
-| [`genie_zero_ops`](#genie_zero_ops) | BETA | ✅ 200 | Genie ZeroOps |
 | [`gitProxyClusterId`](#gitproxyclusterid) | GA | ✅ 200 | Git proxy cluster ID |
 | [`github_connector`](#github_connector) | BETA | ✅ 200 | Lakeflow Connect for Github |
 | [`gitlab_connector`](#gitlab_connector) | BETA | ✅ 200 | Lakeflow Connect for GitLab |
@@ -191,8 +194,9 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`integrated_cdc_postgres_connector`](#integrated_cdc_postgres_connector) | BETA | ✅ 200 | LakeFlow Connect for Integrated Cdc Postgres Connector |
 | [`integrated_cdc_sql_server_connector`](#integrated_cdc_sql_server_connector) | GA | ✅ 200 | LakeFlow Connect for Integrated Cdc Sql Server Connector |
 | [`ip_functions`](#ip_functions) | GA | ✅ 200 | Ip Functions |
+| [`irc_tag_exchange`](#irc_tag_exchange) | BETA | ✅ 200 | Tag Exchange via Iceberg REST Catalog |
 | [`jdbc_connector`](#jdbc_connector) | GA | ✅ 200 | Custom JDBC on UC Compute |
-| [`jdbc_oauth_m2m_connector`](#jdbc_oauth_m2m_connector) | BETA | ✅ 200 | OAuth M2M Support for Custom JDBC on UC Compute |
+| [`jdbc_oauth_m2m_connector`](#jdbc_oauth_m2m_connector) | GA | ✅ 200 | OAuth M2M Support for Custom JDBC on UC Compute |
 | [`jira_connector`](#jira_connector) | BETA | ✅ 200 | Lakeflow Connect for Jira |
 | [`job_cluster_default_auto_data_security_mode`](#job_cluster_default_auto_data_security_mode) | GA | ✅ 200 | Job cluster default auto data security mode |
 | [`job_completion_triggers`](#job_completion_triggers) | BETA | ✅ 200 | Job Completion Triggers |
@@ -229,6 +233,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`migration_for_integrated_cdc_mysql_connector`](#migration_for_integrated_cdc_mysql_connector) | BETA | ✅ 200 | Migration For Integrated Cdc Mysql Connector |
 | [`migration_for_integrated_cdc_oracle_connector`](#migration_for_integrated_cdc_oracle_connector) | BETA | ✅ 200 | Migration For Integrated Cdc Oracle Connector |
 | [`migration_for_integrated_cdc_postgres_connector`](#migration_for_integrated_cdc_postgres_connector) | BETA | ✅ 200 | Migration For Integrated Cdc Postgres Connector |
+| [`migration_for_integrated_cdc_sql_server_connector`](#migration_for_integrated_cdc_sql_server_connector) | BETA | ✅ 200 | Migration For Integrated Cdc Sql Server Connector |
 | [`mlflowModelRegistryEmailNotificationsEnabled`](#mlflowmodelregistryemailnotificationsenabled) | GA | ✅ 200 | MLflow model registry email notifications |
 | [`mlflow_experiment_issues_tab`](#mlflow_experiment_issues_tab) | BETA | ✅ 200 | MLflow Issue Detection |
 | [`mlflow_logged_models`](#mlflow_logged_models) | PUBLIC_PREVIEW | ✅ 200 | Models in Unity Catalog: Deployment Jobs |
@@ -238,7 +243,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`monday_com_connector`](#monday_com_connector) | BETA | ✅ 200 | Lakeflow Connect for Monday.com |
 | [`ms_graph_logs_connector`](#ms_graph_logs_connector) | BETA | ✅ 200 | Lakeflow Connect for Microsoft Graph Logs |
 | [`multiple_git_creds`](#multiple_git_creds) | GA | ✅ 200 | Multiple Git Credentials |
-| [`multiple_triggers`](#multiple_triggers) | BETA | ✅ 200 | Multiple Triggers |
+| [`multiple_triggers`](#multiple_triggers) | GA | ✅ 200 | Multiple Triggers |
 | [`netskope_logs_connector`](#netskope_logs_connector) | BETA | ✅ 200 | Lakeflow Connect for Netskope Logs |
 | [`netsuite_connector`](#netsuite_connector) | GA | ✅ 200 | Lakeflow Connect for Netsuite |
 | [`new_policy_form`](#new_policy_form) | GA | ✅ 200 | New compute policy form |
@@ -253,6 +258,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`onedrive_connector`](#onedrive_connector) | BETA | ✅ 200 | Lakeflow Connect for OneDrive For Business |
 | [`openai_connector`](#openai_connector) | BETA | ✅ 200 | Lakeflow Connect for OpenAI  |
 | [`operationalEmailCustomRecipient`](#operationalemailcustomrecipient) | GA | ✅ 200 | Operational emails |
+| [`optimize_extended`](#optimize_extended) | BETA | ✅ 200 | Optimize Extended |
 | [`oracle_eloqua_connector`](#oracle_eloqua_connector) | BETA | ✅ 200 | Lakeflow Connect for Oracle Eloqua |
 | [`otel_collector`](#otel_collector) | GA | ✅ 200 | OpenTelemetry on Databricks |
 | [`otel_model_serving`](#otel_model_serving) | GA | ✅ 200 | OpenTelemetry for Databricks Model Serving |
@@ -297,6 +303,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`shield_esm_enablement_ws_db`](#shield_esm_enablement_ws_db) | GA | ✅ 200 | Enhanced security monitoring |
 | [`shopify_connector`](#shopify_connector) | BETA | ✅ 200 | Lakeflow Connect for Shopify |
 | [`smartsheet_connector`](#smartsheet_connector) | BETA | ✅ 200 | Lakeflow Connect for Smartsheet |
+| [`spark_connect_query_timeout`](#spark_connect_query_timeout) | GA | ✅ 200 | Serverless interactive execution timeout |
 | [`sql_cond_triggers`](#sql_cond_triggers) | BETA | ✅ 200 | SQL conditions for triggers |
 | [`square_connector`](#square_connector) | BETA | ✅ 200 | Lakeflow Connect for Square |
 | [`standalone_mv_st_on_serverless_gc`](#standalone_mv_st_on_serverless_gc) | BETA | ✅ 200 | MV and ST in Serverless Notebooks and Jobs |
@@ -306,6 +313,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`surveymonkey_connector`](#surveymonkey_connector) | BETA | ✅ 200 | Lakeflow Connect for SurveyMonkey |
 | [`system_managed_job`](#system_managed_job) | BETA | ✅ 200 | System-Managed Job for Materialized Views & Streaming Tables |
 | [`tag_propagation_workspace`](#tag_propagation_workspace) | BETA | ✅ 200 | Tag Propagation |
+| [`teamdesk_connector`](#teamdesk_connector) | BETA | ✅ 200 | Lakeflow Connect for TeamDesk |
 | [`third_party_agent_connectors`](#third_party_agent_connectors) | GA | ✅ 200 | Third Party Connectors for Agents |
 | [`third_party_agent_connectors_glean`](#third_party_agent_connectors_glean) | BETA | ✅ 200 | Third Party Agent Connectors Glean |
 | [`throughput_optimized_serving_backend`](#throughput_optimized_serving_backend) | BETA | ✅ 200 | Throughput Optimized Serving Backend for Databricks Model Serving |
@@ -313,7 +321,6 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`time_travel_abac`](#time_travel_abac) | BETA | ✅ 200 | Time Travel on UC Managed Delta/Iceberg Tables with Attribute Based Access Controls |
 | [`time_type`](#time_type) | BETA | ✅ 200 | Time data type |
 | [`timestamp_nano`](#timestamp_nano) | BETA | ✅ 200 | Timestamp Nano |
-| [`u2m_for_sp`](#u2m_for_sp) | GA | ✅ 200 | U2M For Service Principal |
 | [`uc_external_secrets`](#uc_external_secrets) | BETA | ✅ 200 | External secrets for Unity Catalog |
 | [`uc_scala_udfs`](#uc_scala_udfs) | GA | ✅ 200 | Scala and Java UDFs in Unity Catalog |
 | [`uc_secrets`](#uc_secrets) | GA | ✅ 200 | Secrets in Unity Catalog |
@@ -349,7 +356,7 @@ Status legend: ✅ 200 set · 🟡 404 recognized but unset · ❌ other failure
 | [`zerobus_default_storage_write`](#zerobus_default_storage_write) | GA | ✅ 200 | Zerobus Ingest Default Storage |
 | [`zerobus_ingest_core`](#zerobus_ingest_core) | GA | ✅ 200 | Lakeflow Connect Zerobus Ingest |
 | [`zerobus_kafka_endpoint`](#zerobus_kafka_endpoint) | PUBLIC_PREVIEW | ✅ 200 | Zerobus Ingest Kafka Endpoint |
-| [`zerobus_mqtt_endpoint`](#zerobus_mqtt_endpoint) | BETA | ✅ 200 | Zerobus Ingest MQTT Endpoint |
+| [`zerobus_mqtt_endpoint`](#zerobus_mqtt_endpoint) | GA | ✅ 200 | Zerobus Ingest MQTT Endpoint |
 | [`zerobus_rescue_column_json`](#zerobus_rescue_column_json) | GA | ✅ 200 | Zerobus Ingest Rescue Column JSON |
 | [`zip_connector`](#zip_connector) | BETA | ✅ 200 | Lakeflow Connect for Zip |
 | [`zoho_books_connector`](#zoho_books_connector) | BETA | ✅ 200 | Lakeflow Connect for Zoho Books |
@@ -375,7 +382,7 @@ Ingest from 1Password Event Logs with a simple and efficient connector.
 - **Phase:** BETA
 - **Status:** ✅ 200
 
-Extends attribute-based access control (ABAC) row filters and column masks to views, in addition to tables. Requires Databricks Runtime 19 or above. Changes to this setting can take up to 30 minutes to apply.
+Extends attribute-based access control (ABAC) row filters and column masks to views, in addition to tables. Requires Databricks Runtime 19 or above. Changes to this setting can take up to 30 minutes to apply. Please enable this feature together with 'CREATE OR REPLACE VIEW preserves grants, tags and comments'.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -984,7 +991,7 @@ Ingest from Box Audit Logs with a simple and efficient connector
 ### `can_view_cluster_permission`
 
 - **Display name:** Can view compute permission
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Introduces a new can view compute permission level that allows viewing compute configuration and logs, but prevents attaching to compute to execute code
@@ -1072,6 +1079,18 @@ Compute Agent is an AI agent that migrates Databricks Jobs and notebooks from cl
 - **Status:** ✅ 200
 
 Enable column selection for Lakeflow Connects SQL Server connector. Available only via API.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
+### `corv_preserve_metadata`
+
+- **Display name:** CREATE OR REPLACE VIEW preserves grants, tags and comments
+- **Phase:** GA
+- **Status:** ✅ 200
+
+Try the upcoming default for CREATE OR REPLACE VIEW on Unity Catalog views. The view is updated in place and keeps its grants, tags and comments. Grants are dropped if a non-owner changes the view query. Use NOCOPY * to drop metadata. A replacement that removes a column with a governed tag fails; unset the tag first. Requires Databricks Runtime 19.8 or above, including serverless compute and SQL warehouses. Changes can take up to 30 minutes to apply; classic clusters must be restarted.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -1293,6 +1312,18 @@ Enables the DECFLOAT(16) and DECFLOAT(34) SQL data types for decimal floating-po
 {"boolean_val": {"value": true}}
 ```
 
+### `default_namespace_ws`
+
+- **Display name:** Default Namespace
+- **Phase:** GA
+- **Status:** ✅ 200
+
+The default namespace setting API allows users to configure the default namespace for a Databricks workspace.
+
+```json
+{"string_val": {"value": "string"}}
+```
+
 ### `default_wh_setting`
 
 - **Display name:** Default warehouse setting
@@ -1332,7 +1363,7 @@ Gate the CRUD operations, UI and SendPath for the Asana destination in the notif
 ### `destination_type_databricks_app_slack`
 
 - **Display name:** Destination Type Databricks App Slack
-- **Phase:** PUBLIC_PREVIEW
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Send notifications to a Slack channel using the Databricks app—no webhook URL or bot token required. Just connect Slack and choose a channel.
@@ -1344,7 +1375,7 @@ Send notifications to a Slack channel using the Databricks app—no webhook URL 
 ### `destination_type_databricks_app_teams`
 
 - **Display name:** Destination Type Databricks App Teams
-- **Phase:** PUBLIC_PREVIEW
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Send notifications to a Teams channel using the Databricks app—no webhook URL or bot token required. Just connect Tenant and choose a channel.
@@ -1809,6 +1840,18 @@ Enable automatic email notifications for service principal owned expiring person
 {"boolean_val": {"value": true}}
 ```
 
+### `expanded_consumer_entitlement_policy_for_workspace`
+
+- **Display name:** Expanded Consumer Entitlement Policy For Workspace
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Consumer-entitled users can (1) read and write the workspace files they already have permission to, enabling richer analyses (such as forecasting) and new asset types (such as slides) in apps like Genie One; (2) run code on compute they have permission to use, including serverless compute, classic clusters, and SQL warehouses; and (3) create and edit Visual Data Prep assets. Access stays governed by existing permissions, including anything granted to the users group, which by default includes items in the /Shared folder.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `external_access_to_managed_delta`
 
 - **Display name:** External Access to Unity Catalog Managed Delta Table
@@ -2026,6 +2069,18 @@ Create a Genie space with an authoring agent that guides you through setup and c
 {"boolean_val": {"value": true}}
 ```
 
+### `genie_agent_subagents`
+
+- **Display name:** Genie Agent Subagents
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Allow Genie Agents to attach other Genie Agents as subagents and delegate tasks to them during conversations.
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `genie_agents_fastmode`
 
 - **Display name:** Genie Agents Flash Mode
@@ -2077,7 +2132,7 @@ Run Genie Code agents automatically on a recurring schedule.
 ### `genie_code_execution`
 
 - **Display name:** Code execution in Genie One
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Allows Genie One to perform more complex work beyond SQL, including more advanced analyses and document types. Code runs on your behalf in a secure, isolated sandbox using your existing permissions, so Unity Catalog governance and data access controls continue to apply.
@@ -2237,18 +2292,6 @@ Allows users to create a skill in Genie and publish it to Unity Catalog so that 
 - **Status:** ✅ 200
 
 Enables users to upload local PDFs as conversation-level context in Agent mode
-
-```json
-{"boolean_val": {"value": true}}
-```
-
-### `genie_zero_ops`
-
-- **Display name:** Genie ZeroOps
-- **Phase:** BETA
-- **Status:** ✅ 200
-
-Genie ZeroOps: AI background agent that monitors your production workloads, investigates issues, and suggests fixes.
 
 ```json
 {"boolean_val": {"value": true}}
@@ -2458,6 +2501,18 @@ Ip Functions feature preview enables built-in functions for working with IP addr
 {"boolean_val": {"value": true}}
 ```
 
+### `irc_tag_exchange`
+
+- **Display name:** Tag Exchange via Iceberg REST Catalog
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Return Unity Catalog tags as in the Iceberg REST catalog LoadTableResponse "labels" field
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `jdbc_connector`
 
 - **Display name:** Custom JDBC on UC Compute
@@ -2473,7 +2528,7 @@ This feature enables users to connect to data sources using a custom JDBC driver
 ### `jdbc_oauth_m2m_connector`
 
 - **Display name:** OAuth M2M Support for Custom JDBC on UC Compute
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 This feature enables users to connect to data sources using a custom JDBC driver through the Spark Data Source API. The new Unity Catalog (UC) Connection of type JDBC utilizes OAuth M2M authentication and runs a user-provided JDBC driver powered by Lakeguard isolation on UC-supported compute: serverless, standard, and dedicated clusters with Databricks Runtime (DBR) 18.1 or higher.
@@ -2914,6 +2969,18 @@ Enable the migration of an existing pipeline running in dual pipeline mode (Inge
 {"boolean_val": {"value": true}}
 ```
 
+### `migration_for_integrated_cdc_sql_server_connector`
+
+- **Display name:** Migration For Integrated Cdc Sql Server Connector
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Enable the migration of an existing pipeline running in dual pipeline mode (Ingestion Gateway + Managed Ingestion) to an Integrated CDC connector via APIs. Application to SQL Server Sources only. 
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `mlflowModelRegistryEmailNotificationsEnabled`
 
 - **Display name:** MLflow model registry email notifications
@@ -3025,7 +3092,7 @@ Ability to create and use multiple Git credentials per user for Git folders
 ### `multiple_triggers`
 
 - **Display name:** Multiple Triggers
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Enable Databricks Jobs to support multiple triggers per job.
@@ -3200,6 +3267,18 @@ Additional recipient for this workspace's operational emails. When set, Databric
 
 ```json
 {"email": "sample_string"}
+```
+
+### `optimize_extended`
+
+- **Display name:** Optimize Extended
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Select clustering keys and optimize a table with Automatic Liquid Clustering for a proof of concept or benchmark with OPTIMIZE table_name EXTENDED.
+
+```json
+{"boolean_val": {"value": true}}
 ```
 
 ### `oracle_eloqua_connector`
@@ -3730,6 +3809,18 @@ Ingest from Smartsheet with a simple and efficient connector.
 {"boolean_val": {"value": true}}
 ```
 
+### `spark_connect_query_timeout`
+
+- **Display name:** Serverless interactive execution timeout
+- **Phase:** GA
+- **Status:** ✅ 200
+
+Default timeout in seconds for interactive serverless queries.
+
+```json
+{"integer_val": {"value": 0}}
+```
+
 ### `sql_cond_triggers`
 
 - **Display name:** SQL conditions for triggers
@@ -3838,6 +3929,18 @@ Tag propagation automatically applies governed tags (when enabled per tag) to UC
 {"boolean_val": {"value": true}}
 ```
 
+### `teamdesk_connector`
+
+- **Display name:** Lakeflow Connect for TeamDesk
+- **Phase:** BETA
+- **Status:** ✅ 200
+
+Ingest from TeamDesk with a simple and efficient connector
+
+```json
+{"boolean_val": {"value": true}}
+```
+
 ### `third_party_agent_connectors`
 
 - **Display name:** Third Party Connectors for Agents
@@ -3917,18 +4020,6 @@ Adds the support for TIME data type to Spark. Applies to DBR 18.2+ on all SQL Wa
 - **Status:** ✅ 200
 
 Enables the use for the new timestamp(9) datatype across spark, delta and photon.
-
-```json
-{"boolean_val": {"value": true}}
-```
-
-### `u2m_for_sp`
-
-- **Display name:** U2M For Service Principal
-- **Phase:** GA
-- **Status:** ✅ 200
-
-The preview introduce a feature for customers to authenticate as a Service Principal (SP) using the User-to-Machine (U2M) flow
 
 ```json
 {"boolean_val": {"value": true}}
@@ -4360,7 +4451,7 @@ Zerobus Kafka ingestion endpoint.
 ### `zerobus_mqtt_endpoint`
 
 - **Display name:** Zerobus Ingest MQTT Endpoint
-- **Phase:** BETA
+- **Phase:** GA
 - **Status:** ✅ 200
 
 Zerobus MQTT ingestion endpoint.
